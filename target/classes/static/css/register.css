@@ -1,0 +1,9 @@
+/* Register page */
+
+.auth-card {
+    max-width: 460px;
+}
+
+.auth-card h1 {
+    margin-top: 8px;
+}

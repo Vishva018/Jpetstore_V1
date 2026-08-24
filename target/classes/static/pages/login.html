@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Login | JPetStore</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/common.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/login.css"
+    >
+
+</head>
+
+<body>
+
+<header id="site-header"></header>
+
+<main>
+
+    <section class="auth-wrap">
+
+        <div class="auth-card">
+
+            <span class="eyebrow">
+                Welcome back
+            </span>
+
+            <h1>
+                Sign in
+            </h1>
+
+            <p class="muted">
+                Sign in to your account.
+            </p>
+
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        id="email"
+                        class="form-control"
+                        type="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        id="password"
+                        class="form-control"
+                        type="password"
+                        minlength="6"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    class="btn btn-primary"
+                    type="submit"
+                >
+                    Sign In
+                </button>
+
+            </form>
+
+
+            <p class="muted">
+
+                New here?
+
+                <a
+                    href="register.html"
+                    style="
+                        color:#2f5d50;
+                        font-weight:700;
+                    "
+                >
+                    Create an account
+                </a>
+
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="../js/common.js"></script>
+
+<script>
+
+document
+    .getElementById("loginForm")
+    .addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+            const submitButton =
+                this.querySelector("button[type=submit]");
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Signing in...";
+
+            try {
+
+                const response = await fetch(
+                    "/api/auth/login",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({ email, password })
+                    }
+                );
+
+                if (!response.ok) {
+                    const message = await response.text();
+                    throw new Error(message || "Invalid email or password");
+                }
+
+                const authData = await response.json();
+
+                saveAuthSession(authData);
+
+                showToast(
+                    `Welcome back, ${authData.fullName}!`
+                );
+
+                setTimeout(
+                    () => {
+                        window.location.href = "../index.html";
+                    },
+                    800
+                );
+
+            } catch (error) {
+
+                showToast(error.message || "Login failed. Please try again.");
+
+            } finally {
+
+                submitButton.disabled = false;
+                submitButton.textContent = "Sign In";
+            }
+
+        }
+    );
+
+</script>
+
+</body>
+</html>

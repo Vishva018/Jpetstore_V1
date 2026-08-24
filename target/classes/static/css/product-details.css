@@ -1,0 +1,21 @@
+/* Product details */
+
+.detail-actions {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.detail-description {
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+
+    .detail-actions .btn {
+        width: 100%;
+    }
+}

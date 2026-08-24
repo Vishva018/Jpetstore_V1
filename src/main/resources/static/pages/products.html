@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Pets | JPetStore</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/common.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../css/products.css"
+    >
+
+</head>
+
+<body>
+
+<header id="site-header"></header>
+
+<main>
+
+    <section class="page-hero">
+
+        <div class="container">
+
+            <span class="eyebrow">
+                Shop pets
+            </span>
+
+            <h1>
+                Find your next companion
+            </h1>
+
+            <p>
+                Search, filter and compare available pets.
+            </p>
+
+
+            <div class="filters">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        id="search"
+                        class="form-control"
+                        type="search"
+                        placeholder="Search pets..."
+                    >
+
+                </div>
+
+
+                <select
+                    id="category"
+                    class="select"
+                >
+
+                    <option value="">
+                        All categories
+                    </option>
+
+                </select>
+
+
+                <select
+                    id="price"
+                    class="select"
+                >
+
+                    <option value="all">
+                        Any price
+                    </option>
+
+                    <option value="low">
+                        Under $250
+                    </option>
+
+                    <option value="mid">
+                        $250 – $699
+                    </option>
+
+                    <option value="high">
+                        $700+
+                    </option>
+
+                </select>
+
+
+                <select
+                    id="sort"
+                    class="select"
+                >
+
+                    <option value="">
+                        Sort
+                    </option>
+
+                    <option value="price-asc">
+                        Price: Low to High
+                    </option>
+
+                    <option value="price-desc">
+                        Price: High to Low
+                    </option>
+
+                    <option value="name">
+                        Name
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section
+        class="section"
+        style="padding-top: 10px;"
+    >
+
+        <div class="container">
+
+            <div
+                id="products-grid"
+                class="product-grid"
+            ></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="../js/common.js"></script>
+<script src="../js/products.js"></script>
+
+</body>
+</html>

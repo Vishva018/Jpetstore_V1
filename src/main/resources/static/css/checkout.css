@@ -1,0 +1,27 @@
+/* Checkout */
+
+.checkout-grid {
+    align-items: start;
+}
+
+.checkout-grid .auth-card {
+    width: 100%;
+}
+
+.order-success {
+    padding: 70px 20px;
+
+    text-align: center;
+}
+
+.order-success i {
+    margin-bottom: 15px;
+
+    color: #2f5d50;
+
+    font-size: 3rem;
+}
+
+.order-success h2 {
+    margin-bottom: 12px;
+}
